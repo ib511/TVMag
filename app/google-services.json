@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "388910216699",
+    "project_id": "tvmag-itamar",
+    "storage_bucket": "tvmag-itamar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:388910216699:android:7e3b1422e8d242c9e6075e",
+        "android_client_info": {
+          "package_name": "com.example.tvmag"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR95rpkw4e4hDG0Ac2x8qro45O-Uw_YZw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
