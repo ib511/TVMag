@@ -26,10 +26,12 @@ public class ShowAdapter extends ArrayAdapter<Show> {
         TextView tvRowTitle = convertView.findViewById(R.id.tvRowTitle);
         TextView tvRowCategory = convertView.findViewById(R.id.tvRowCategory);
         TextView tvRowMinutes = convertView.findViewById(R.id.tvRowMinutes);
+        TextView tvRowRec = convertView.findViewById(R.id.tvRowRec);
 
         tvRowTitle.setText(show.getTitle());
-        tvRowCategory.setText(show.getCategory());
-        tvRowMinutes.setText(show.getMinutes() + " דק'");
+        tvRowCategory.setText("דירוג:" + show.getCategory());
+        tvRowMinutes.setText("נמצא בפרק " + show.getMinutes());
+        tvRowRec.setText(". האם ממליץ: " + show.getRec());
 
         return convertView;
     }

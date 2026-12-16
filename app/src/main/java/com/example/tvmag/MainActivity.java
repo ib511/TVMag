@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
     String uid;
     ArrayList<Show> shows = new ArrayList<>();
     ShowAdapter adapter;
-    EditText etTitle, etCategory, etMinutes;
+    EditText etTitle, etRating, etEpisode, etRec;
     TextView tvStatus;
     ListView lvShows;
 
@@ -63,10 +63,11 @@ public class MainActivity extends AppCompatActivity {
         uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
         etTitle = findViewById(R.id.etTitle);
-        etCategory = findViewById(R.id.etRating);
-        etMinutes = findViewById(R.id.etEpisode);
+        etRating = findViewById(R.id.etRating);
+        etEpisode = findViewById(R.id.etEpisode);
         tvStatus = findViewById(R.id.tvStatus);
         lvShows = findViewById(R.id.lvShows);
+        etRec = findViewById(R.id.etRec);
 
         adapter = new ShowAdapter(this, shows);
         lvShows.setAdapter(adapter);
@@ -118,26 +119,32 @@ public class MainActivity extends AppCompatActivity {
 
     void addShow() {
         String title = etTitle.getText().toString().trim();
-        String category = etCategory.getText().toString().trim();
-        String minutesText = etMinutes.getText().toString();
+        String rating = etRating.getText().toString().trim();
+        String episodee = etEpisode.getText().toString();
+        String rec = etRec.getText().toString();
         if (title.isEmpty()) {
             etTitle.setError("חובה למלא משימה");
             return;
         }
-        if (category.isEmpty()) {
-            etCategory.setError("חובה למלא קטגוריה");
+        if (rating.isEmpty()) {
+            etRating.setError("חובה למלא דירוג שלך");
             return;
         }
-        if (minutesText.isEmpty()) {
-            etMinutes.setError("חובה למלא דקות");
+        if (episodee.isEmpty()) {
+            etEpisode.setError("חובה למלא פרק שאתה בו");
             return;
         }
-        int minutes = Integer.parseInt(minutesText);
+        if(rec.isEmpty()) {
+            etRec.setError("חובה לכתוב אם ממליץ או לא");
+            return;
+        }
+        int episode = Integer.parseInt(episodee);
 
         Map<String, Object> data = new HashMap<>();
         data.put("title", title);
-        data.put("category", category);
-        data.put("minutes", minutes);
+        data.put("rating", rating);
+        data.put("episode", episode);
+        data.put("rec", rec);
 
         tvStatus.setText("מוסיף...");
         db.collection("users").document(uid).collection("shows").add(data)
@@ -145,8 +152,9 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onSuccess(DocumentReference ref) {
                         etTitle.setText("");
-                        etCategory.setText("");
-                        etMinutes.setText("");
+                        etRating.setText("");
+                        etEpisode.setText("");
+                        etRec.setText("");
                         loadShows();
                     }
                 })
@@ -169,13 +177,14 @@ public class MainActivity extends AppCompatActivity {
                         for (int i = 0; i < docs.size(); i++) {
                             DocumentSnapshot doc = docs.get(i);
                             String title = doc.getString("title");
-                            String category = doc.getString("category");
-                            Long minutesLong = doc.getLong("minutes");
-                            int minutes = 0;
-                            if (minutesLong != null) {
-                                minutes = minutesLong.intValue();
+                            String rating = doc.getString("rating");
+                            Long episode = doc.getLong("episode");
+                            String rec = doc.getString("rec");
+                            int Episode = 0;
+                            if (episode != null) {
+                                Episode = episode.intValue();
                             }
-                            Show show = new Show(title, category, minutes);
+                            Show show = new Show(title, rating, Episode, rec);
                             show.setId(doc.getId());
                             shows.add(show);
                         }

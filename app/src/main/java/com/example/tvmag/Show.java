@@ -5,11 +5,15 @@ public class Show {
     private String title;
     private String category;
     private int minutes;
+    private String rec;
 
-    public Show(String title, String category, int minutes) {
+
+
+    public Show(String title, String category, int minutes, String rec) {
         this.title = title;
         this.category = category;
         this.minutes = minutes;
+        this.rec = rec;
     }
 
     public String getId() {
@@ -30,5 +34,9 @@ public class Show {
 
     public int getMinutes() {
         return minutes;
+    }
+
+    public String getRec(){
+        return rec;
     }
 }

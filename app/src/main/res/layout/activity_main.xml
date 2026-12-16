@@ -26,7 +26,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="דירוג"
-        android:inputType="text" />
+        android:inputType="number" />
 
     <EditText
         android:id="@+id/etEpisode"
@@ -35,6 +35,13 @@
         android:hint="פרק"
         android:inputType="number"
         android:maxLength="4" />
+
+    <EditText
+        android:id="@+id/etRec"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="ממליץ או לא"
+        android:inputType="text" />
 
     <Button
         android:id="@+id/btnAdd"
