@@ -85,8 +85,8 @@ public class MainActivity extends AppCompatActivity {
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 Show show = shows.get(position);
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("מחיקת משימה")
-                        .setMessage("למחוק את \"" + show.getTitle() + "\"?")
+                        .setTitle("ערכית סדרה")
+                        .setMessage("לעדכן את \"" + show.getTitle() + "\"?")
                         .setPositiveButton("מחיקה", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
@@ -94,10 +94,23 @@ public class MainActivity extends AppCompatActivity {
                             }
                         })
                         .setNegativeButton("ביטול", null)
+                        .setNeutralButton("לערוך", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Intent intent = new Intent(MainActivity.this, ActivityUpdate.class);
+                                intent.putExtra("title", show.getTitle());
+                                intent.putExtra("rating", show.getCategory());
+                                intent.putExtra("episodee", String.valueOf(show.getMinutes()));
+                                intent.putExtra("rec", show.getRec());
+                                intent.putExtra("id", show.getId());
+                                startActivity(intent);
+                            }
+                        })
                         .show();
                 return true;
             }
         });
+
 
         Button btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(new View.OnClickListener() {
@@ -126,6 +139,16 @@ public class MainActivity extends AppCompatActivity {
             etTitle.setError("חובה למלא משימה");
             return;
         }
+
+        // Check if a show with the same title already exists in the list
+        for (int i = 0; i < shows.size(); i++) {
+            Show show = shows.get(i);
+            if (show.getTitle() != null && show.getTitle().equalsIgnoreCase(title)) {
+                etTitle.setError("הסדרה כבר קיימת ברשימה");
+                return;
+            }
+        }
+
         if (rating.isEmpty()) {
             etRating.setError("חובה למלא דירוג שלך");
             return;

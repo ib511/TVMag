@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/upTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="סדרה"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/upRating"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="דירוג"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/upEpisode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="פרק"
+        android:inputType="number"
+        android:maxLength="4" />
+
+    <EditText
+        android:id="@+id/upRec"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="ממליץ או לא">
+    </EditText>
+
+    <Button
+        android:id="@+id/btnUpdate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="עדכן">
+    </Button>
+
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="חזור">
+    </Button>
+
+</LinearLayout>
